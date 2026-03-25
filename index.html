@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мир Тенниса — Гид для Алисы 🎾</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --lime: #c6f135;
+  --dark: #1a1a2e;
+  --darker: #0f0f1e;
+  --card: #242444;
+  --card-hover: #2e2e55;
+  --gold: #f0c040;
+  --silver: #c0c0d0;
+  --bronze: #cd7f32;
+  --rose: #ff6b8a;
+  --sky: #64d2ff;
+  --mint: #5eead4;
+  --purple: #a78bfa;
+  --text: #e8e8f0;
+  --text-dim: #9999b0;
+  --bg-flag-green: #009b3a;
+  --bg-flag-white: #ffffff;
+  --bg-flag-red: #d62612;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--darker);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  background: radial-gradient(ellipse at 30% 20%, rgba(198,241,53,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(100,210,255,0.06) 0%, transparent 50%),
+              var(--darker);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px),
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px);
+  pointer-events: none;
+}
+
+.hero-ball {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  animation: bounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(198,241,53,0.3));
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--lime), var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: -1px;
+}
+
+.hero .subtitle {
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: var(--text-dim);
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.hero .for-alisa {
+  display: inline-block;
+  padding: 0.6rem 1.8rem;
+  border: 2px solid var(--lime);
+  border-radius: 100px;
+  color: var(--lime);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(198,241,53,0.2); }
+  50% { box-shadow: 0 0 25px rgba(198,241,53,0.4); }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  animation: fadeInUp 1s 1s both;
+}
+.scroll-hint span {
+  display: block;
+  animation: scrollDown 1.5s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.5; }
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15,15,30,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(198,241,53,0.15);
+  padding: 0 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav::-webkit-scrollbar { height: 0; }
+.nav-inner {
+  display: flex;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 1rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.3s;
+  border-bottom: 2px solid transparent;
+  letter-spacing: 0.5px;
+}
+.nav a:hover, .nav a.active {
+  color: var(--lime);
+  border-bottom-color: var(--lime);
+}
+
+/* SECTIONS */
+section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+.section-subtitle {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+}
+
+/* PLAYER CARDS */
+.player-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: default;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.player-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.player-card .rank-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--dark);
+}
+.rank-1 { background: var(--gold); box-shadow: 0 0 20px rgba(240,192,64,0.4); }
+.rank-2 { background: var(--silver); }
+.rank-3 { background: var(--bronze); }
+
+.player-card .emoji-avatar {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.player-card .player-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.player-card .player-country {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.player-card .stats-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.stat-chip {
+  background: rgba(198,241,53,0.1);
+  border: 1px solid rgba(198,241,53,0.2);
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--lime);
+  white-space: nowrap;
+}
+.stat-chip.rose {
+  background: rgba(255,107,138,0.1);
+  border-color: rgba(255,107,138,0.2);
+  color: var(--rose);
+}
+.stat-chip.sky {
+  background: rgba(100,210,255,0.1);
+  border-color: rgba(100,210,255,0.2);
+  color: var(--sky);
+}
+.stat-chip.purple {
+  background: rgba(167,139,250,0.1);
+  border-color: rgba(167,139,250,0.2);
+  color: var(--purple);
+}
+.stat-chip.mint {
+  background: rgba(94,234,212,0.1);
+  border-color: rgba(94,234,212,0.2);
+  color: var(--mint);
+}
+
+.player-card .bio {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.player-card .fun-fact {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(240,192,64,0.08);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.9rem;
+}
+.player-card .fun-fact .label {
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+}
+
+/* FUN FACTS GRID */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.fact-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s;
+}
+.fact-card:hover { transform: scale(1.03); }
+.fact-card .fact-emoji {
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+  display: block;
+}
+.fact-card .fact-title {
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+  color: var(--lime);
+}
+.fact-card .fact-text {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* BULGARIAN SECTION */
+.bulgaria-header {
+  background: linear-gradient(135deg, 
+    rgba(0,155,58,0.15), 
+    rgba(214,38,18,0.15));
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.bulgaria-header .flag {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.bulgaria-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+.bulgaria-header p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.sisters-block {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,107,138,0.15);
+}
+.sisters-block h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--rose);
+  margin-bottom: 0.5rem;
+}
+.sisters-block .sisters-subtitle {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.sister-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.sister-item:last-child { border-bottom: none; }
+.sister-item .sister-rank {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,107,138,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: var(--rose);
+}
+.sister-item .sister-info h4 {
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+.sister-item .sister-info p {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--lime), var(--sky), var(--rose));
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.3rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid var(--darker);
+  transform: translateX(-5px);
+}
+.timeline-item .tl-year {
+  font-weight: 900;
+  color: var(--lime);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+.timeline-item .tl-text {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* QUOTE */
+.quote-block {
+  background: linear-gradient(135deg, rgba(167,139,250,0.1), rgba(100,210,255,0.1));
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+  border: 1px solid rgba(167,139,250,0.15);
+}
+.quote-block .quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+.quote-block .quote-author {
+  font-size: 0.9rem;
+  color: var(--purple);
+  font-weight: 700;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+.footer .heart { color: var(--rose); }
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(198,241,53,0.3), transparent);
+  margin: 1rem 0;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  section { padding: 2rem 1rem; }
+  .player-card { padding: 1.5rem; }
+  .stats-row { gap: 0.5rem; }
+  .stat-chip { font-size: 0.75rem; padding: 0.3rem 0.7rem; }
+  .player-card .rank-badge { width: 40px; height: 40px; font-size: 1.1rem; top: 1rem; right: 1rem; }
+  .sisters-block { padding: 1.5rem; }
+  .facts-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ball">🎾</div>
+  <h1>Мир Тенниса</h1>
+  <p class="subtitle">Легенды корта, невероятные рекорды и удивительные факты — всё самое интересное о большом теннисе в одном месте</p>
+  <span class="for-alisa">Специально для Алисы</span>
+  <div class="scroll-hint">
+    <span>↓ листай вниз ↓</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#kings">👑 Короли</a>
+    <a href="#queens">💎 Королевы</a>
+    <a href="#facts">⚡ Факты</a>
+    <a href="#bulgaria">🇧🇬 Болгария</a>
+    <a href="#nextgen">🔥 Новое поколение</a>
+  </div>
+</nav>
+
+<!-- KINGS -->
+<section id="kings">
+  <h2 class="section-title">👑 Три Короля</h2>
+  <p class="section-subtitle">Джокович, Надаль и Федерер — «Большая тройка», которая доминировала в мужском теннисе более 20 лет и выиграла 66 турниров Большого шлема на троих</p>
+
+  <!-- Djokovic -->
+  <div class="player-card fade-in">
+    <div class="rank-badge rank-1">1</div>
+    <span class="emoji-avatar">🇷🇸</span>
+    <div class="player-name">Новак Джокович</div>
+    <div class="player-country">Сербия · род. 1987</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 24 Больших шлема</span>
+      <span class="stat-chip sky">📊 №1 — 428 недель</span>
+      <span class="stat-chip purple">💰 $170+ млн призовых</span>
+    </div>
+    <div class="bio">
+      Абсолютный рекордсмен мужского тенниса. Единственный игрок в истории, выигравший все 4 турнира Большого шлема, все 9 «Мастерсов 1000», Итоговый турнир ATP и Олимпиаду. Его гибкость на корте легендарна — болельщики шутят, что у Новака нет костей. Известен невероятной стойкостью: он может проигрывать 2 сета, а потом развернуть матч и выиграть. Начал играть в 4 года, когда увидел теннис по телевизору и сказал родителям: «Я хочу быть лучшим в мире».
+    </div>
+    <div class="fun-fact">
+      <div class="label">🤯 Удивительный факт</div>
+      Джокович — единственный в истории мужчина, который одновременно держал все 4 титула Большого шлема на трёх разных покрытиях (трава, грунт, хард). Это называется «Нон-календарный Большой шлем» — и никто другой этого не сделал.
+    </div>
+  </div>
+
+  <!-- Nadal -->
+  <div class="player-card fade-in">
+    <div class="rank-badge rank-2">2</div>
+    <span class="emoji-avatar">🇪🇸</span>
+    <div class="player-name">Рафаэль Надаль</div>
+    <div class="player-country">Испания · 1986–2024 (карьера)</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 22 Больших шлема</span>
+      <span class="stat-chip rose">🧱 14× Roland Garros!</span>
+      <span class="stat-chip mint">🏅 Олимпийское золото</span>
+    </div>
+    <div class="bio">
+      «Король грунта» — прозвище, которое говорит всё. 14 побед на «Ролан Гаррос» — рекорд, который, возможно, никогда не будет побит. Надаль — левша, хотя в жизни он правша; дядя-тренер Тони Надаль научил его играть левой рукой, чтобы это было преимуществом. Его стиль — бешеная энергия, мощные удары с верхним вращением и борьба до последнего мяча. Каждый розыгрыш для Рафы — как последний. Завершил карьеру в 2024 году.
+    </div>
+    <div class="fun-fact">
+      <div class="label">🤯 Удивительный факт</div>
+      На грунтовых кортах у Надаля была серия из 81 победы подряд! А в 2020 году они с Федерером сыграли матч в ЮАР перед рекордной аудиторией — 51 954 зрителя на стадионе в Кейптауне. Это самый посещаемый теннисный матч в истории.
+    </div>
+  </div>
+
+  <!-- Federer -->
+  <div class="player-card fade-in">
+    <div class="rank-badge rank-3">3</div>
+    <span class="emoji-avatar">🇨🇭</span>
+    <div class="player-name">Роджер Федерер</div>
+    <div class="player-country">Швейцария · 1998–2022 (карьера)</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 20 Больших шлемов</span>
+      <span class="stat-chip sky">🌿 8× Уимблдон</span>
+      <span class="stat-chip purple">💵 $1.1 млрд за карьеру</span>
+    </div>
+    <div class="bio">
+      «Маэстро» — так его называют за элегантный, почти артистический стиль игры. Федерер — воплощение грации на корте: его одноручный бэкхенд считается самым красивым ударом в истории тенниса. Он держал позицию №1 в мире 237 недель подряд — абсолютный рекорд. 103 титула за карьеру. Федерер говорит на 4 языках: немецком, французском, английском и швейцарском диалекте. Ушёл из спорта в 2022 году, заработав за карьеру более миллиарда долларов (включая спонсорские контракты).
+    </div>
+    <div class="fun-fact">
+      <div class="label">🤯 Удивительный факт</div>
+      Однажды Федерер и Надаль сыграли уникальный шоу-матч на корте, где одна половина была из травы (любимое покрытие Роджера), а другая — из грунта (любимое покрытие Рафы). Надаль выиграл на тай-брейке 12:10!
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">«Большая тройка» занимала первую строчку рейтинга ATP непрерывно с 2004 по 2022 год — 18 лет доминирования, которых теннис никогда не видел.</div>
+    <div class="quote-author">📊 Статистика ATP</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUEENS -->
+<section id="queens">
+  <h2 class="section-title">💎 Королевы корта</h2>
+  <p class="section-subtitle">Женщины, которые изменили теннис навсегда — силой, характером и невероятным талантом</p>
+
+  <!-- Serena -->
+  <div class="player-card fade-in">
+    <div class="rank-badge rank-1">1</div>
+    <span class="emoji-avatar">🇺🇸</span>
+    <div class="player-name">Серена Уильямс</div>
+    <div class="player-country">США · род. 1981 · завершила карьеру в 2022</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 23 Больших шлема</span>
+      <span class="stat-chip rose">👯 14 шлемов в паре с Венус</span>
+      <span class="stat-chip mint">🏅 4× Олимп. золото</span>
+      <span class="stat-chip purple">📊 319 недель №1</span>
+    </div>
+    <div class="bio">
+      Величайшая теннисистка Открытой эры. Серена и её сестра Венус выросли в Комптоне — одном из самых опасных районов Лос-Анджелеса. Их отец сам научился теннису по книгам и видео и тренировал дочерей на обычных городских кортах. Серена — единственная теннисистка в истории, завоевавшая «Золотой карьерный шлем» и в одиночке, и в паре. Её подача — самое мощное оружие в истории женского тенниса: до 207 км/ч. Даже после рождения дочери она вернулась и дошла до финалов Уимблдона и US Open.
+    </div>
+    <div class="fun-fact">
+      <div class="label">🤯 Удивительный факт</div>
+      Серена выиграла Открытый чемпионат Австралии 2017, будучи на 8 неделе беременности. В финале она обыграла свою старшую сестру Венус. Роджер Федерер сказал: «Лучший аргумент за звание величайшего игрока всех времён — мужчины или женщины — это Серена Уильямс».
+    </div>
+  </div>
+
+  <!-- Graf -->
+  <div class="player-card fade-in">
+    <div class="rank-badge rank-2">2</div>
+    <span class="emoji-avatar">🇩🇪</span>
+    <div class="player-name">Штеффи Граф</div>
+    <div class="player-country">Германия · 1982–1999 (карьера)</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 22 Больших шлема</span>
+      <span class="stat-chip sky">📊 377 недель №1</span>
+      <span class="stat-chip rose">🌟 Золотой шлем 1988</span>
+    </div>
+    <div class="bio">
+      Единственная теннисистка, завоевавшая «Золотой шлем» — все 4 Больших шлема + Олимпиаду в одном календарном году (1988). 377 недель на вершине рейтинга — абсолютный рекорд среди мужчин и женщин! Её фирменный удар — мощный форхенд, который называли «лучшим в истории». Граф выиграла каждый из 4 шлемов минимум 4 раза, что говорит о её универсальности на всех покрытиях. Сейчас замужем за Андре Агасси — ещё одной легендой тенниса.
+    </div>
+  </div>
+
+  <!-- Navratilova -->
+  <div class="player-card fade-in">
+    <div class="rank-badge rank-3">3</div>
+    <span class="emoji-avatar">🇺🇸</span>
+    <div class="player-name">Мартина Навратилова</div>
+    <div class="player-country">Чехословакия → США · 1973–2006</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 18 шлемов (одиночка)</span>
+      <span class="stat-chip mint">🤝 31 шлем (пара!)</span>
+      <span class="stat-chip purple">🔥 167 титулов</span>
+    </div>
+    <div class="bio">
+      Абсолютная рекордсменка по количеству титулов: 167 в одиночке и 177 в паре! Навратилова бежала из коммунистической Чехословакии в 1975 году ради свободы и тенниса. Её стиль «подача и выход к сетке» доминировал в 80-е годы. Серия из 74 побед подряд — второй результат в истории. Она продолжала выступать в парном разряде до 50 лет! Навратилова — одна из первых спортсменок, открыто заявивших о своей ориентации, что требовало огромной смелости в те годы.
+    </div>
+  </div>
+
+  <!-- Sharapova -->
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇷🇺</span>
+    <div class="player-name">Мария Шарапова</div>
+    <div class="player-country">Россия · 2001–2020 (карьера)</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 5 Больших шлемов</span>
+      <span class="stat-chip rose">🎯 Карьерный шлем</span>
+      <span class="stat-chip sky">👑 №1 в 18 лет</span>
+    </div>
+    <div class="bio">
+      Одна из немногих теннисисток, собравших «Карьерный шлем» — победы на всех четырёх главных турнирах. Стала первой русской теннисисткой №1 в мире. Выиграла свой первый Уимблдон в 17 лет, обыграв Серену Уильямс в финале. Шарапова переехала в США из Сочи в 7 лет, а её отец работал на стройках, чтобы оплачивать теннисные тренировки. Знаменита невероятной целеустремлённостью и громким криком при ударах — до 105 децибел!
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FUN FACTS -->
+<section id="facts">
+  <h2 class="section-title">⚡ Крутые факты о теннисе</h2>
+  <p class="section-subtitle">Удиви своего тренера — расскажи что-нибудь из этого!</p>
+
+  <div class="facts-grid">
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">🟡</span>
+      <div class="fact-title">Почему мячи жёлтые?</div>
+      <div class="fact-text">До 1972 года теннисные мячи были белыми. Их сделали жёлтыми, потому что исследования показали, что зрители лучше видят их по телевизору. Уимблдон держался до 1986 года и переключился последним!</div>
+    </div>
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">💨</span>
+      <div class="fact-title">263 км/ч!</div>
+      <div class="fact-text">Самая быстрая подача в истории — 263.4 км/ч! Её выполнил австралиец Сэмюэль Грот в 2012 году. У женщин рекорд — 210.8 км/ч (Сабине Лисицки).</div>
+    </div>
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">🌿</span>
+      <div class="fact-title">Трава точно 8 мм</div>
+      <div class="fact-text">На Уимблдоне траву подстригают до высоты ровно 8 мм. За турнир используется около 54 000 мячей. Около 700 из них «исчезают» — зрители уносят их на память!</div>
+    </div>
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">🏆</span>
+      <div class="fact-title">Трофей не отдают!</div>
+      <div class="fact-text">Победители Уимблдона не забирают трофей домой — он остаётся в музее. Игрокам дают маленькую копию. Мужской кубок существует с 1887 года, а женский — с 1864!</div>
+    </div>
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">⚡</span>
+      <div class="fact-title">20 минут — и всё</div>
+      <div class="fact-text">Самый короткий матч в истории длился всего 20 минут — Сьюзан Татт против Мэрион Бэнди на Уимблдоне в 1969 году. Для сравнения, самый длинный матч шёл 11 часов 5 минут!</div>
+    </div>
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">👦</span>
+      <div class="fact-title">17-летний чемпион</div>
+      <div class="fact-text">Борис Беккер — самый молодой победитель Уимблдона. Он взял титул в 17 лет в 1985 году, причём даже не был посеян (то есть его не считали фаворитом)!</div>
+    </div>
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">💰</span>
+      <div class="fact-title">Шлем = $3 млн</div>
+      <div class="fact-text">Победитель каждого из четырёх турниров Большого шлема получает около $3 миллионов призовых. Всего 4 шлема: Австралия, Ролан Гаррос (Париж), Уимблдон (Лондон), US Open (Нью-Йорк).</div>
+    </div>
+    <div class="fact-card fade-in">
+      <span class="fact-emoji">🎭</span>
+      <div class="fact-title">Битва полов</div>
+      <div class="fact-text">В 1973 году Билли Джин Кинг приняла вызов от бывшего чемпиона Бобби Риггса, заявившего, что любой мужчина обыграет женщину. Она победила 6:4, 6:3, 6:3. Об этом даже сняли фильм!</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BULGARIA -->
+<section id="bulgaria">
+  <div class="bulgaria-header">
+    <div class="flag">🇧🇬</div>
+    <h2>Теннисная Болгария</h2>
+    <p>Маленькая страна — большие чемпионы. Болгарский теннис подарил миру уникальную семейную династию и игрока топ-3 мирового рейтинга</p>
+  </div>
+
+  <!-- Dimitrov -->
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇧🇬</span>
+    <div class="player-name">Григор Димитров</div>
+    <div class="player-country">Хасково, Болгария · род. 1991</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 9 титулов ATP</span>
+      <span class="stat-chip sky">📊 Лучший рейтинг — №3</span>
+      <span class="stat-chip rose">🏅 ATP Finals 2017</span>
+      <span class="stat-chip mint">💵 $20+ млн призовых</span>
+    </div>
+    <div class="bio">
+      Самый успешный болгарский теннисист в истории. Его прозвище — «Baby Fed» («маленький Федерер») за элегантный стиль игры и красивый одноручный бэкхенд, напоминающий технику Роджера Федерера. Взял ракетку в руки в 3 года — её дала ему мама, бывшая волейболистка. Отец Димитар — тренер по теннису. В 2017 году Григор выиграл Итоговый турнир ATP, обыграв 5 соперников подряд без поражений, и поднялся на 3-е место в мире. Он стал первым болгарином, выигравшим титул ATP (2013, Стокгольм). Дважды назван лучшим спортсменом Болгарии — впервые для тенниса за всю историю премии с 1958 года.
+    </div>
+    <div class="fun-fact">
+      <div class="label">🤯 Удивительный факт</div>
+      Димитров провёл 58 подряд турниров Большого шлема без пропусков — это было одной из самых длинных серий в истории тенниса! А в 2024 году он получил награду Стефана Эдберга за лучшее спортивное поведение — этим его любят и уважают коллеги.
+    </div>
+  </div>
+
+  <!-- Maleeva Sisters -->
+  <div class="sisters-block fade-in">
+    <h3>👩‍👩‍👧 Сёстры Малееви — теннисная династия</h3>
+    <div class="sisters-subtitle">Единственные три сестры в истории тенниса, которые все вошли в топ-10 мирового рейтинга. Вместе они выиграли 40 титулов WTA. Их считали лучшей сестринской командой в теннисе — до появления Серены и Венус Уильямс.</div>
+
+    <div class="sister-item">
+      <div class="sister-rank">№3</div>
+      <div class="sister-info">
+        <h4>Мануела Малеева</h4>
+        <p>Старшая сестра, первая прорвалась на мировую арену. Лучший рейтинг — №3 в мире. Выиграла 19 титулов WTA, была бронзовым призёром Олимпиады в Сеуле 1988. Начала побеждать уже в 12 лет, когда выиграла Orange Bowl. Позже вышла замуж за швейцарского тренера и представляла Швейцарию.</p>
+      </div>
+    </div>
+    <div class="sister-item">
+      <div class="sister-rank">№4</div>
+      <div class="sister-info">
+        <h4>Магдалена Малеева</h4>
+        <p>Младшая сестра, лучший рейтинг — №4 в мире. 10 титулов WTA. Стала самой молодой чемпионкой Болгарии в 13 лет! Побеждала легенд — Мартину Навратилову и Венус Уильямс. Участвовала в трёх Олимпиадах. После тенниса стала экоактивисткой и создала бренд органических продуктов «Harmonica».</p>
+      </div>
+    </div>
+    <div class="sister-item">
+      <div class="sister-rank">№6</div>
+      <div class="sister-info">
+        <h4>Катерина Малеева</h4>
+        <p>Средняя сестра, лучший рейтинг — №6 в мире. 11 титулов WTA. Рекордсменка по количеству матчей за сборную Болгарии в Кубке Федерации. Вместе с Мануелой вывела Болгарию в полуфинал Кубка Федерации — огромное достижение для маленькой страны.</p>
+      </div>
+    </div>
+
+    <div class="fun-fact" style="margin-top: 1.5rem;">
+      <div class="label">🏠 Семейная история</div>
+      Их мама — Юлия Берберян — сама была 9-кратной чемпионкой Болгарии по теннису и тренировала всех трёх дочерей. Семья имеет армянские корни — дедушка бежал в Болгарию из Османской империи. Мартина Навратилова, проиграв всем трём сёстрам, пошутила: «Хорошо хоть, что я обыграла их маму. Это было в 1970 году». Сегодня в Софии работает Maleeva Tennis Club, где тренируется новое поколение болгарских теннисистов.
+    </div>
+  </div>
+
+  <!-- Pironkova -->
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇧🇬</span>
+    <div class="player-name">Цветана Пиронкова</div>
+    <div class="player-country">Пловдив, Болгария · род. 1987</div>
+    <div class="stats-row">
+      <span class="stat-chip">🌿 Полуфинал Уимблдона</span>
+      <span class="stat-chip rose">📊 Лучший рейтинг — №40</span>
+      <span class="stat-chip sky">🏆 Титул WTA (Сидней)</span>
+    </div>
+    <div class="bio">
+      Лучшая болгарская теннисистка на траве. В 2010 году дошла до полуфинала Уимблдона — первая болгарка в истории, добившаяся такого результата. По пути обыграла Винус Уильямс на Открытом чемпионате Австралии. В 2020 году вернулась после рождения сына и, будучи мамой, дошла до четвертьфинала US Open — без рейтинга и посева. Создала собственный бренд одежды Pironetic.
+    </div>
+  </div>
+
+  <!-- Tomova & New -->
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇧🇬</span>
+    <div class="player-name">Виктория Томова</div>
+    <div class="player-country">Болгария · род. 1995</div>
+    <div class="stats-row">
+      <span class="stat-chip">📊 Лучший рейтинг — №46</span>
+      <span class="stat-chip mint">🎯 1/16 Большого шлема</span>
+    </div>
+    <div class="bio">
+      Лидер болгарского женского тенниса сегодня. В 2024 году впервые в карьере вышла в четвёртый круг турнира Большого шлема. Продолжает традиции болгарского тенниса, заложенные сёстрами Малеевыми и Пиронковой.
+    </div>
+  </div>
+
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇧🇬</span>
+    <div class="player-name">Иван Иванов</div>
+    <div class="player-country">Болгария · юниор</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 Юниорский Уимблдон</span>
+      <span class="stat-chip rose">⭐ Восходящая звезда</span>
+    </div>
+    <div class="bio">
+      Новейшая надежда болгарского тенниса! Выиграл юниорский титул Уимблдона — стал последним болгарским победителем турнира Большого шлема (в юниорах). Вся Болгария следит за его переходом во взрослый теннис.
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">«Даже маленькая страна, как Болгария, может растить чемпионов мирового уровня — если есть упорство и преданность делу»</div>
+    <div class="quote-author">🇧🇬 Дух болгарского тенниса</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NEXT GEN -->
+<section id="nextgen">
+  <h2 class="section-title">🔥 Новое поколение</h2>
+  <p class="section-subtitle">Молодые звёзды, которые уже переписывают историю тенниса</p>
+
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇪🇸</span>
+    <div class="player-name">Карлос Алькарас</div>
+    <div class="player-country">Испания · род. 2003</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 Шлемы до 21 года</span>
+      <span class="stat-chip sky">👑 Самый молодой №1</span>
+      <span class="stat-chip rose">🔥 Наследник Надаля</span>
+    </div>
+    <div class="bio">
+      Его называют наследником Надаля, но его игра — это микс всей «Большой тройки»: мощь Надаля, элегантность Федерера и стойкость Джоковича. Стал самым молодым первой ракеткой мира в истории ATP. Невероятная энергия, дроп-шоты из невозможных позиций и улыбка после каждого розыгрыша — его уже обожают фанаты по всему миру.
+    </div>
+  </div>
+
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇮🇹</span>
+    <div class="player-name">Янник Синнер</div>
+    <div class="player-country">Италия · род. 2001</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 Australian Open</span>
+      <span class="stat-chip mint">📊 №1 в мире</span>
+      <span class="stat-chip purple">⛷ Бывший лыжник</span>
+    </div>
+    <div class="bio">
+      До 13 лет профессионально занимался горными лыжами, потом переключился на теннис. И за несколько лет стал первой ракеткой мира! Его стиль — холоднокровная точность и умение нагнетать давление. Спокоен как ледник, но бьёт как молния. Первый итальянец №1 в истории ATP.
+    </div>
+  </div>
+
+  <div class="player-card fade-in">
+    <span class="emoji-avatar">🇧🇾</span>
+    <div class="player-name">Арина Соболенко</div>
+    <div class="player-country">Беларусь · род. 1998</div>
+    <div class="stats-row">
+      <span class="stat-chip">🏆 Большие шлемы</span>
+      <span class="stat-chip rose">💪 Мощнейшие удары</span>
+      <span class="stat-chip sky">👑 №1 в мире</span>
+    </div>
+    <div class="bio">
+      Одна из самых мощных теннисисток современности — её удары сравнивают с мужскими. Её путь к вершине был непростым: она преодолела множество трудностей и научилась контролировать эмоции, чтобы стать стабильной чемпионкой. Побеждает на харде, но амбиции — покорить все покрытия.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>🎾 Сделано с <span class="heart">❤️</span> для Алисы</p>
+  <p style="margin-top: 0.5rem; font-size: 0.8rem;">Теперь ты знаешь о теннисе больше, чем большинство болельщиков! Удиви своего тренера 😎</p>
+</div>
+
+<script>
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationDelay = '0.1s';
+      entry.target.classList.add('fade-in-visible');
+      entry.target.style.opacity = '1';
+      entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => {
+  el.style.opacity = '0';
+  observer.observe(el);
+});
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (pageYOffset >= sectionTop) {
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
